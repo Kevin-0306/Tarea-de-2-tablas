@@ -1,0 +1,90 @@
+﻿@page
+@model Tarea_de_2_tablas.Pages.IndexModel
+
+<h2>Formulario de Usuario</h2>
+
+<form method="post">
+    <div>
+        <label>Nombre:</label>
+        <input asp-for="Usuario.Nombre" />
+    </div>
+    <div>
+        <label>Apellido Paterno:</label>
+        <input asp-for="Usuario.ApellidoP" />
+    </div>
+    <div>
+        <label>Apellido Materno:</label>
+        <input asp-for="Usuario.ApellidoM" />
+    </div>
+    <div>
+        <label>Correo:</label>
+        <input asp-for="Usuario.Correo" />
+    </div>
+    <div>
+        <label>Sexo:</label>
+        <select asp-for="Usuario.sexo">
+            <option value="">-- Selecciona --</option>
+            <option>Masculino</option>
+            <option>Femenino</option>
+            <option>No binario</option>
+            <option>Prefiero no decir</option>
+            <option>Otro</option>
+        </select>
+    </div>
+    <button type="submit">Insertar</button>
+</form>
+
+<hr />
+
+<h3>Tabla: Usuario</h3>
+<table>
+    <thead>
+        <tr>
+            <th>IdUsuario</th>
+            <th>Nombre</th>
+            <th>Apellido Paterno</th>
+            <th>Apellido Materno</th>
+            <th>Correo</th>
+            <th>Sexo</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model.ListaUsuarios)
+        {
+            <tr>
+                <td>@u.IdUsuario</td>
+                <td>@u.Nombre</td>
+                <td>@u.ApellidoP</td>
+                <td>@u.ApellidoM</td>
+                <td>@u.Correo</td>
+                <td>@u.sexo</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<br />
+
+<h3>Tabla: Género</h3>
+<table>
+    <thead>
+        <tr>
+            <th>IdGenero</th>
+            <th>IdUsuario</th>
+            <th>Género</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model.ListaUsuarios)
+        {
+            if (u.GeneroRel != null)
+            {
+                <tr>
+                    <td>@u.GeneroRel.IdGenero</td>
+                    <td>@u.GeneroRel.IdUsuario</td>
+                    <td>@u.GeneroRel.TipoGenero</td> <!-- Usa .Genero si no renombraste la propiedad -->
+                </tr>
+            }
+        }
+    </tbody>
+</table>
